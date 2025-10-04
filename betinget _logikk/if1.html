@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="utskrift"></p>
+    <!--Gjort klar en <p>-tag med id "utskrift som kan skrives til via JavaScript"-->
+
+    <script>
+        //Deklarerer en variabel kalt name med verdien "Pauline" som en tekststreng
+        const name = "Pauline"
+        //Gjør klar en variabel "utskrift" som skal inneholde teksten vi skal skrive ut
+        let utskrift
+
+        //Så gjør jeg en if-test. Hvis variabelen name inneholder tekststrenger "Pauline", er dette riktig.
+        //Men hvis name inneholder noe annet enn "Pauline" (else), skriver den ut "Jeg heter ikke ..."
+        if (name === "Pauline") {
+            utskrift = "Mitt navn er " + name + " Haugerud"
+        } else {
+            utskrift = "Jeg heter ikke " + name + " Haugerud"
+        }
+
+        //Når if-testen er fedig, skriver jeg ut det som ligger lagret i variabelen "utskrift" til HTML-elementet med id "utskrift"
+        document.getElementById("utskrift").innerHTML = utskrift
+
+        
+
+    </script>
+</body>
+</html>

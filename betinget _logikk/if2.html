@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--Gjør klar en <p>-tag for utskrift-->
+    <p id="utskrift"></p>
+
+    <script>
+        //Deklarer en variabel med alder 
+        const age = 70
+        //Deklarer en variabel for å lagre teksten som skal skrives ut
+        let = utskrift;
+
+
+        //Så lager jeg en if-elseif-test
+        //Første betingelse er dersom alder er mindre enn 18: lagre teksten "...ikke myndig" i variabelen utskrift
+        //Andre betingelse er dersom du er større eller lik 18 OG mindre eller lik 62: lagre teksten "...myndig, klar for studier" i variabelen utskrift
+        //For alle andre betingelser (else): lagre teksten "...pensjonsklar" i variabelen utskrift
+        if (age < 18) {
+            utskrift = "Du er ikke myndig"
+        } else if (age >= 18 && age <= 62) {
+            utskrift = "Du er myndig, og klar for studier eller arbeidslivet"
+        } else {
+            utskrift = "Du er pensjonsklar!";
+        }
+
+        //Til slutt; skriver teksten lagret i variabelen utskrift til <p>-tagen med id "utskrift"
+        document.getElementById("utskrift").innerHTML = utskrift;
+
+    </script>
+</body>
+</html>

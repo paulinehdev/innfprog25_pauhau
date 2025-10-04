@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tegn og planlegg</title>
+</head>
+<body>
+    <section>
+        <h2>Logg inn</h2>
+        <label for="email">
+            E-post:
+            <input type="text" id="email">
+        </label>
+
+        <label for="password">
+            Passord:
+            <input type="password" id="password">
+        </label>
+        <button id="loginbtn">Logg inn</button>
+        <a href="#">Glemt passord?</a>
+    </section>
+
+    <script>
+
+        const users = [
+            {
+                email: "paulineh@hiof.no",
+                password: "meow"
+            }
+        ]
+        //Login
+        //Ta imot input fra bruker
+            //Epost verdi
+            //Passord verdi
+            
+        //Button
+        function verifyUser(){
+            const eMail = document.getElementById("email").value
+            const password = document.getElementById("password").value
+
+            const filteredUser = users.filter(user => users.email === eMail && user.password === password)
+            //If test
+            //Hvis filteredUser[0] er tom skal noe skje
+            if(!filteredUser.length <= 0){
+                console.log("Feil e-post eller passord")
+            //Hvis ikke, skal noe annet skje
+            } else {
+                console.log("Logget inn med " + eMail)
+            }
+        }
+
+        //Lagre knapp i variabel
+        const loginBtn = document.getElementById("loginbtn")
+
+        loginBtn.addEventListener("click", () => {
+            verifyUser()
+        })
+            //Sende informasjon og sjekke etter bruker
+            //If test
+            //Filter
+
+        //Link
+            //Sende bruker til skjema for glemt passord
+    </script>
+</body>
+</html>

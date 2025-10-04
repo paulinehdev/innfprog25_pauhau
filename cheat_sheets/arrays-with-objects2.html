@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays - Cheat Sheets</title>
+</head>
+<body>
+
+    <!--HTML-element til utskrift-->
+    <ul id="profiles"></ul>
+    
+    <script>
+        //Oppretter variabelen lecturers, denne inneholder en array[] med objekter {}
+        const lecturers = [
+            {
+                name: "Marius Akerbæk",
+                office: "D1-016",
+                email: "toremake@hiof.no",
+                birthyear: 1983,
+                courses: ["Innføring i programmering", "Kommunikasjonsdesign", "UI Designprosjekt", "Utvikling av interaktive nettisder"]
+            },
+            {
+                name: "Daniela Blauhut",
+                office: "D1-015",
+                email: "danielb@hiof.no",
+                birthyear: 1977,
+                courses: ["Designmetoder", "UI designprosjekt"]
+            },
+            {
+                name: "Ann-Charlott Karlsen",
+                office: "D1-062",
+                email: "ackalse@hiof.no",
+                birthyear: 1992,
+                courses: ["Webutvikling", "Utvikling av interaktive nettsider"]
+            },
+            {
+                name: "Ole Edvard Ørebæk",
+                office: "D1-061A",
+                email: "oledvo@hiof.no",
+                birthyear: 1993,
+                courses: ["Innføring i datasikkerhet"]
+            },
+            {
+               name: "Thor Andreas Holberg Murtnes-Hatlestad",
+                office: "Hjemmekontor",
+                email: "thoraho@hiof.no",
+                birthyear: 1990, 
+                courses: ["Innføring i programmering"]
+            }
+        ]
+
+        //Lagrer HTML-elementene i variabler. Dette gjør det lettere å referere senere
+        const profiles = document.getElementById("profiles")
+
+        //Liste <li> start til slutt med info
+
+        lecturers.map(lecturer => {
+            profiles.innerHTML += 
+                    `<li>
+                    <h3>${lecturer.name}</h3>
+                    <span>Alder: ${2025 - lecturer.birthyear}</span>
+                    <p>Kontor: ${lecturer.office}</p>
+                    <a href="mailto:${lecturer.mail}">Skriv epost til ${lecturer.name}<a/>
+                    <ul>
+                    ${lecturer.courses.map(course => {
+                      return `<li>${course}</li>`
+                    }).join("")}  
+                    </ul>
+
+                    </li>`
+            console.log(lecturer)
+        })
+
+      //  lecturers.filter(lec => lec.birthyear >= 1990).map(lecturer => {
+      //      profiles.innerHTML +=
+      //      `<li>
+      //              <h3>${lecturer.name}</h3>
+      //              <span>Alder: ${2025 - lecturer.birthyear}</span>
+      //            <p>Kontor: ${lecturer.office}</p>
+      //               <a href="mailto:${lecturer.mail}">Skriv epost til ${lecturer.name}<a/>
+       //             </li>`
+        //})
+    </script>
+    
+</body>
+</html>
