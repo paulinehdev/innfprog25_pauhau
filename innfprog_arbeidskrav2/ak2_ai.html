@@ -24,18 +24,17 @@
         //AI-kode for å løse problem 1 her.
 
         function generateRandomHexColor() {
-        const hexChars = "0123456789ABCDEF"; // alle gyldige tegn
-        let color = "#"; // starter alltid med #
-        
+        const hexChars = "0123456789ABCDEF"; // gyldige tegn
+        let color = "#";
         for (let i = 0; i < 6; i++) {
         const randomIndex = Math.floor(Math.random() * hexChars.length);
-        color += hexChars[randomIndex]; // legger til et tilfeldig tegn
+        color += hexChars[randomIndex];
         }
         
         return color;
         }
 
-        // Finn span-elementet og sett inn fargekoden
+        // Finn span-elementet og sett inn fargen
         const randomColorElement = document.getElementById("random_color");
         const randomColor = generateRandomHexColor();
         randomColorElement.textContent = randomColor;
@@ -46,16 +45,16 @@
         const programming_words = ["variabel","funksjon","array","objekt","loop","betingelse","klasse","rekursjon","algoritme","kompilator"]
 
         //AI-kode for å løse problem 2 her.
-        // Funksjon som sjekker om et ord finnes i arrayen
+
         function sjekkOrd(ord) {
-        if (programming_words.includes(ord)) {
-            return "Ja";
-        } else {
-            return "Nei";
-        }
+            if (programming_words.includes(ord)) {
+                return "Ja";
+            } else {
+                return "Nei";
+            }
         }
 
-        // Sett inn resultatene i HTML
+        // Kjør funksjonen på de tre ordene og skriv resultatet til HTML
         document.getElementById("betingelse_sjekk").textContent = sjekkOrd("betingelse");
         document.getElementById("algoritme_sjekk").textContent = sjekkOrd("algoritme");
         document.getElementById("problemlosning_sjekk").textContent = sjekkOrd("problemløsning");
@@ -76,7 +75,7 @@
             return sum / arr.length;
         }
 
-        // Kjør funksjonen på arrayene og skriv ut resultatet
+        // Kjør funksjonen på begge arrayene og skriv ut resultatene
         document.getElementById("avg_array_one").textContent = finnGjennomsnitt(tall_array_en);
         document.getElementById("avg_array_two").textContent = finnGjennomsnitt(tall_array_to);
 

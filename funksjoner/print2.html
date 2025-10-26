@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oppgave 2</title>
+</head>
+<body>
+
+    <p id="name"></p>
+    <p id="age"></p>
+    <p id="mail"></p>
+    
+    <script>
+
+        //Lager en funksjon som tar imot tre parametere (kan være hva som helst)
+        function myDetails(name, birthyear, email){
+            //skriver ut verdien av parameteren name til id="name"
+            document.getElementById("name").innerHTML = name
+            //skriver ut resutlatet av 2025 - verdien av parameteren birthyear til id="age"
+            document.getElementById("age").innerHTML = 2025 - birthyear
+            //skriver ut verdien av parameteren email til id="mail"
+            document.getElementById("mail").innerHTML = email
+        }
+
+        //Kaller på funksjonen med forventende parametere i tekststreng (name, birthyear, email)
+        myDetails("Pauline Haugerud", 2004, "paulineh@hiof.no")
+
+    </script>
+
+
+</body>
+</html>
