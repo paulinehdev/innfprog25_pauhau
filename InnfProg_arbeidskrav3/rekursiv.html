@@ -18,12 +18,31 @@
             --Ditt svar her. Husk kilder--
 
             En rekursiv funksjon er en funksjon som kaller på seg selv inni scopet, 
-            for å bryte ned og løse en mindre versjon av problemet.
+            for å bryte ned og løse en mindre versjon av problemet. Dette er nyttig
+            for å løse lignende problemer i selve funksjonen. Det som er viktig å 
+            merke seg, er at funksjonen er nødt til å ha en 'base case', slik at det
+            er mulig å stoppe funksjonen. Hvis ikke, kan funksjonen gå for alltid!
+            (W3S)
         */
 
         function numberSelector() {
             // Din kode her
+            const randomNumber = Math.floor(Math.random() * 9) + 1
+            
+            numberList.innerHTML += `<li>${randomNumber}</li>`
+
+            if (randomNumber === 4 || randomNumber === 7) {
+            numberList.innerHTML += `<li> Stopper, siden tallet ${randomNumber} er valgt</li>` 
+            return
+            }
+
+            numberSelector()
         }
+
+        numberSelector()
+
+
+
     </script>
 </body>
 </html>

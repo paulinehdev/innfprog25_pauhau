@@ -6,13 +6,37 @@
     <title>Passordgenerator</title>
 </head>
 <body>
+
     <h1>Passordgenerator</h1>
     <!-- Felter for brukervalg her -->
+     <label>
+        Lengde:
+        <input type="number" id="length">
+     </label>
+     <label>
+        Små bokstaver:
+        <input type="checkbox" id="lowercase">
+     </label>
+     <label>
+        Store bokstaver:
+        <input type="checkbox" id="uppercase">
+     </label>
+     <label>
+        Tall:
+        <input type="checkbox" id="numbers">
+     </label>
+     <label>
+        Symboler:
+        <input type="checkbox" id="symbols">
+     </label>
+
+     <button onclick="passwordgenerator()">Generer passord</button>
 
 
      <p>Ditt passord: <span id="generatedPassword"></span></p>
 
      <script>
+
         const lowercase = "abcdefghijklmnopqrstuvwxyz";
         const uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         const numbers = "0123456789";
@@ -20,7 +44,34 @@
 
         function passwordgenerator(length, includeLowercase, includeUppercase, includeNumbers, includeSymbols) {
             /* Din kode her */
+
+            const incLength = document.getElementById("length").value
+            const incLowercase = document.getElementById("lowercase").checked
+            const incUppercase = document.getElementById("uppercase").checked
+            const incNumber = document.getElementById("numbers").checked
+            const incSymbols = document.getElementById("symbols").checked
+
+            let characters = ""
+            if(incLowercase) characters += lowercase
+            if(incUppercase) characters += uppercase
+            if(incNumber) characters += numbers
+            if(incSymbols) characters += symbols
+
+            if(characters.length === 0){
+               return
+            }
+
+            let generatePassword = ""
+            for(let count = 0; count < incLength; count++){
+               const randomIndex = Math.floor(Math.random() * characters.length)
+               generatePassword += characters[randomIndex]
+            }
+
+            document.getElementById("generatedPassword").innerHTML = generatePassword
         }
+
+
+
      </script>
 </body>
 </html>
